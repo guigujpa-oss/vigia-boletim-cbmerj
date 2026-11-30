@@ -6,6 +6,7 @@ import DiaryTab from './components/DiaryTab.jsx';
 import StudentsTab from './components/StudentsTab.jsx';
 import DisciplineTab from './components/DisciplineTab.jsx';
 import DutyTab from './components/DutyTab.jsx';
+import InstructorsTab from './components/InstructorsTab.jsx';
 import StudentDossierModal from './components/StudentDossierModal.jsx';
 import PrintReportModal from './components/PrintReportModal.jsx';
 import AddAlterationModal from './components/AddAlterationModal.jsx';
@@ -97,11 +98,11 @@ export default function App() {
 
   if (loading && !data) {
     return (
-      <div className="min-h-screen bg-slate-950 flex flex-col items-center justify-center text-slate-300 gap-4">
-        <Loader2 className="h-10 w-10 text-cyan-400 animate-spin" />
+      <div className="min-h-screen bg-[#eef1f4] flex flex-col items-center justify-center text-[#0b1526] gap-4">
+        <Loader2 className="h-10 w-10 text-[#9e1b1b] animate-spin" />
         <div className="text-center">
-          <h2 className="text-base font-bold text-white">Carregando Livro do Aluno CSMAR 02/2026...</h2>
-          <p className="text-xs text-slate-500 mt-1">Processando partes de serviço e registros operacionais</p>
+          <h2 className="text-base font-bold text-[#7a1212]">Carregando Livro do Aluno CSMAR 02/2026...</h2>
+          <p className="text-xs text-[#3d4f65] mt-1">Processando partes de serviço e registros operacionais</p>
         </div>
       </div>
     );
@@ -109,14 +110,14 @@ export default function App() {
 
   if (error && !data) {
     return (
-      <div className="min-h-screen bg-slate-950 flex flex-col items-center justify-center p-4 text-center">
-        <div className="bg-slate-900 border border-rose-900/40 p-6 rounded-2xl max-w-md w-full shadow-2xl">
-          <AlertCircle className="h-10 w-10 text-rose-500 mx-auto mb-3" />
-          <h2 className="text-base font-bold text-white mb-2">Erro ao Iniciar Sistema</h2>
-          <p className="text-xs text-slate-400 mb-4">{error}</p>
+      <div className="min-h-screen bg-[#eef1f4] flex flex-col items-center justify-center p-4 text-center">
+        <div className="bg-white border border-[#b8c4d0] p-6 rounded-2xl max-w-md w-full shadow-xl">
+          <AlertCircle className="h-10 w-10 text-[#9e1b1b] mx-auto mb-3" />
+          <h2 className="text-base font-bold text-[#0b1526] mb-2">Erro ao Iniciar Sistema</h2>
+          <p className="text-xs text-[#3d4f65] mb-4">{error}</p>
           <button
             onClick={() => fetchData()}
-            className="w-full py-2 bg-cyan-600 hover:bg-cyan-500 text-white rounded-xl text-xs font-semibold transition"
+            className="w-full py-2 bg-[#9e1b1b] hover:bg-[#7a1212] text-white rounded-xl text-xs font-semibold transition"
           >
             Tentar Novamente
           </button>
@@ -126,7 +127,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col">
+    <div className="min-h-screen bg-[#eef1f4] text-slate-100 flex flex-col">
       
       {/* Top Navigation */}
       <Navbar
@@ -157,10 +158,12 @@ export default function App() {
         {activeTab === 'dailyDetail' && (
           <DailyDetailTab
             days={data.days}
+            students={data.students}
             selectedDayId={selectedDayId}
             onSelectDayId={(id) => setSelectedDayId(id)}
             onSelectStudent={(num) => setSelectedStudentNumber(num)}
             onPrintDay={(day) => setSelectedPrintDay(day)}
+            onOpenInstructors={() => setActiveTab('instructors')}
           />
         )}
 
@@ -197,12 +200,22 @@ export default function App() {
             onSelectStudent={(num) => setSelectedStudentNumber(num)}
           />
         )}
+
+        {activeTab === 'instructors' && (
+          <InstructorsTab
+            data={data}
+            onSelectStudent={(num) => setSelectedStudentNumber(num)}
+            onDataUpdated={(updatedData) => setData(updatedData)}
+          />
+        )}
       </main>
 
       {/* Modals */}
       {selectedStudent && (
         <StudentDossierModal
           student={selectedStudent}
+          students={data?.students || []}
+          onSelectStudent={(num) => setSelectedStudentNumber(num)}
           onClose={() => setSelectedStudentNumber(null)}
         />
       )}
